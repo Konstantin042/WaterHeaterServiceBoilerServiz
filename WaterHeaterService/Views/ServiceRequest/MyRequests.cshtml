@@ -1,0 +1,104 @@
+@model IEnumerable<ServiceRequestViewModel>
+
+@{
+    ViewData["Title"] = "Моите заявки";
+}
+
+<div class="page-header">
+    <h1>Моите заявки</h1>
+    <p class="page-subtitle">Управление на вашите сервизни заявки</p>
+    <a asp-action="Create" class="btn btn-primary">
+        <span class="btn-icon">+</span>
+        Нова заявка
+    </a>
+</div>
+
+<div class="filter-section">
+    <form asp-action="MyRequests" method="get" class="filter-form">
+        <div class="filter-group">
+            <label for="status">Филтрирай по статус:</label>
+            <select name="status" id="status" class="form-control" asp-items="ViewBag.StatusList">
+                <option value="">-- Всички статуси --</option>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-secondary">
+            <span class="btn-icon">🔍</span>
+            Филтрирай
+        </button>
+        <a asp-action="MyRequests" class="btn btn-link">Изчисти филтъра</a>
+    </form>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="empty-state">
+        <div class="empty-icon">📋</div>
+        <h3>Нямате заявки</h3>
+        <p>Все още не сте създали нито една заявка.</p>
+        <a asp-action="Create" class="btn btn-primary">Създайте първата си заявка</a>
+    </div>
+}
+else
+{
+    <div class="requests-grid">
+        @foreach (var item in Model)
+        {
+            <div class="request-card">
+                <div class="request-card-header">
+                    <h4>@item.Name</h4>
+                    <span class="status-badge status-@item.Status.ToString().ToLower()">
+                        @item.StatusDisplayName
+                    </span>
+                </div>
+                <div class="request-card-body">
+                    <p class="request-description">@item.Description</p>
+                    <div class="request-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Модел:</span>
+                            <span class="detail-value">@item.DeviceModel</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Адрес:</span>
+                            <span class="detail-value">@item.Address</span>
+                        </div>
+                        @if (item.VisitDate.HasValue)
+                        {
+                            <div class="detail-item">
+                                <span class="detail-label">Дата на посещение:</span>
+                                <span class="detail-value">@item.VisitDate.Value.ToString("dd.MM.yyyy HH:mm")</span>
+                            </div>
+                        }
+                        @if (!string.IsNullOrEmpty(item.TechnicianName))
+                        {
+                            <div class="detail-item">
+                                <span class="detail-label">Техник:</span>
+                                <span class="detail-value">@item.TechnicianName</span>
+                            </div>
+                        }
+                        <div class="detail-item">
+                            <span class="detail-label">Създадена на:</span>
+                            <span class="detail-value">@item.CreatedAt.ToString("dd.MM.yyyy")</span>
+                        </div>
+                    </div>
+                    @if (!string.IsNullOrEmpty(item.ImagePath))
+                    {
+                        <div class="request-image">
+                            <img src="@item.ImagePath" alt="Изображение на заявката" />
+                        </div>
+                    }
+                </div>
+                <div class="request-card-footer">
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info">Детайли</a>
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-primary">Редактирай</a>
+                    @if (item.CanBeDeleted)
+                    {
+                        <form asp-action="Delete" asp-route-id="@item.Id" method="post" class="inline-form"
+                              onsubmit="return confirm('Сигурни ли сте, че искате да изтриете тази заявка?');">
+                            <button type="submit" class="btn btn-sm btn-danger">Изтрий</button>
+                        </form>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+}

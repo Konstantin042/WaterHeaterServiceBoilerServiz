@@ -1,0 +1,91 @@
+@model IEnumerable<ServiceRequestViewModel>
+
+@{
+    ViewData["Title"] = "Всички заявки";
+}
+
+<div class="page-header">
+    <h1>Всички заявки</h1>
+    <p class="page-subtitle">Управление на всички сервизни заявки в системата</p>
+</div>
+
+<div class="filter-section">
+    <form asp-action="Index" method="get" class="filter-form">
+        <div class="filter-group">
+            <label for="customerId">Филтрирай по клиент:</label>
+            <select name="customerId" id="customerId" class="form-control" asp-items="ViewBag.Customers">
+                <option value="">-- Всички клиенти --</option>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-secondary">
+            <span class="btn-icon">🔍</span>
+            Филтрирай
+        </button>
+        <a asp-action="Index" class="btn btn-link">Изчисти филтъра</a>
+    </form>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="empty-state">
+        <div class="empty-icon">📋</div>
+        <h3>Няма намерени заявки</h3>
+        <p>В момента няма заявки в системата.</p>
+    </div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>№</th>
+                    <th>Име</th>
+                    <th>Клиент</th>
+                    <th>Модел</th>
+                    <th>Статус</th>
+                    <th>Техник</th>
+                    <th>Дата на посещение</th>
+                    <th>Създана на</th>
+                    <th>Действия</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Id</td>
+                        <td>@item.Name</td>
+                        <td>@item.CustomerName</td>
+                        <td>@item.DeviceModel</td>
+                        <td>
+                            <span class="status-badge status-@item.Status.ToString().ToLower()">
+                                @item.StatusDisplayName
+                            </span>
+                        </td>
+                        <td>@(item.TechnicianName ?? "-")</td>
+                        <td>@(item.VisitDate?.ToString("dd.MM.yyyy HH:mm") ?? "-")</td>
+                        <td>@item.CreatedAt.ToString("dd.MM.yyyy")</td>
+                        <td class="actions">
+                            <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info" title="Детайли">
+                                👁️
+                            </a>
+                            @if (string.IsNullOrEmpty(item.TechnicianId))
+                            {
+                                <a asp-action="AssignTechnician" asp-route-id="@item.Id" class="btn btn-sm btn-primary" title="Назначи техник">
+                                    🔧
+                                </a>
+                            }
+                            <form asp-action="AdminDelete" asp-route-id="@item.Id" method="post" class="inline-form"
+                                  onsubmit="return confirm('Сигурни ли сте, че искате да изтриете тази заявка?');">
+                                <button type="submit" class="btn btn-sm btn-danger" title="Изтрий">
+                                    🗑️
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

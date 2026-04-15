@@ -1,0 +1,83 @@
+@model ServiceRequestViewModel
+
+@{
+    ViewData["Title"] = "Детайли за заявка";
+}
+
+<div class="page-header">
+    <h1>Детайли за заявка</h1>
+    <p class="page-subtitle">Информация за заявка №@Model.Id</p>
+</div>
+
+<div class="details-card">
+    <div class="details-header">
+        <h3>@Model.Name</h3>
+        <span class="status-badge status-@Model.Status.ToString().ToLower()">
+            @Model.StatusDisplayName
+        </span>
+    </div>
+
+    <div class="details-body">
+        <div class="details-section">
+            <h4>Описание на проблема</h4>
+            <p class="description-text">@Model.Description</p>
+        </div>
+
+        <div class="details-grid">
+            <div class="detail-item">
+                <span class="detail-label">Модел на уреда:</span>
+                <span class="detail-value">@Model.DeviceModel</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Адрес:</span>
+                <span class="detail-value">@Model.Address</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Клиент:</span>
+                <span class="detail-value">@Model.CustomerName</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Техник:</span>
+                <span class="detail-value">@(Model.TechnicianName ?? "Не е назначен")</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Дата на посещение:</span>
+                <span class="detail-value">@(Model.VisitDate?.ToString("dd.MM.yyyy HH:mm") ?? "Не е насрочена")</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Създадена на:</span>
+                <span class="detail-value">@Model.CreatedAt.ToString("dd.MM.yyyy HH:mm")</span>
+            </div>
+        </div>
+
+        @if (!string.IsNullOrEmpty(Model.ImagePath))
+        {
+            <div class="details-section">
+                <h4>Прикачено изображение</h4>
+                <div class="image-container">
+                    <img src="@Model.ImagePath" alt="Изображение на заявката" class="detail-image" />
+                </div>
+            </div>
+        }
+    </div>
+
+    <div class="details-footer">
+        @if (User.IsInRole("Customer"))
+        {
+            <a asp-action="MyRequests" class="btn btn-secondary">← Назад към моите заявки</a>
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Редактирай</a>
+        }
+        else if (User.IsInRole("Tech"))
+        {
+            <a asp-action="MyAssignments" class="btn btn-secondary">← Назад към моите задачи</a>
+        }
+        else if (User.IsInRole("Administrator"))
+        {
+            <a asp-action="Index" class="btn btn-secondary">← Назад към всички заявки</a>
+            @if (string.IsNullOrEmpty(Model.TechnicianId))
+            {
+                <a asp-action="AssignTechnician" asp-route-id="@Model.Id" class="btn btn-primary">Назначи техник</a>
+            }
+        }
+    </div>
+</div>

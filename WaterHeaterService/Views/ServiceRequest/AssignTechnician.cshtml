@@ -1,0 +1,45 @@
+@model AssignTechnicianInputModel
+
+@{
+    ViewData["Title"] = "Назначаване на техник";
+}
+
+<div class="page-header">
+    <h1>Назначаване на техник</h1>
+    <p class="page-subtitle">Изберете техник и дата за посещение</p>
+</div>
+
+<div class="form-container">
+    <form asp-action="AssignTechnician" method="post" class="service-form">
+        <input type="hidden" asp-for="ServiceRequestId" />
+        <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+
+        <div class="form-group">
+            <label asp-for="TechnicianId" class="form-label"></label>
+            <select asp-for="TechnicianId" class="form-control" asp-items="ViewBag.Technicians">
+                <option value="">-- Изберете техник --</option>
+            </select>
+            <span asp-validation-for="TechnicianId" class="validation-message"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="VisitDate" class="form-label"></label>
+            <input asp-for="VisitDate" class="form-control" type="datetime-local" 
+                   min="@DateTime.Now.ToString("yyyy-MM-ddTHH:mm")" />
+            <span asp-validation-for="VisitDate" class="validation-message"></span>
+            <small class="form-text">Датата не може да бъде в миналото</small>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">
+                <span class="btn-icon">✓</span>
+                Назначи
+            </button>
+            <a asp-action="Index" class="btn btn-secondary">Отказ</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

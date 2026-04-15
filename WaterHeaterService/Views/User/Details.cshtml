@@ -1,0 +1,49 @@
+@model UserViewModel
+
+@{
+    ViewData["Title"] = "Детайли за потребител";
+}
+
+<div class="page-header">
+    <h1>Детайли за потребител</h1>
+    <p class="page-subtitle">Информация за @Model.FullName</p>
+</div>
+
+<div class="details-card">
+    <div class="details-header">
+        <h3>@Model.FullName</h3>
+        <span class="role-badge role-@Model.Role.ToLower()">
+            @Model.Role
+        </span>
+    </div>
+
+    <div class="details-body">
+        <div class="details-grid">
+            <div class="detail-item">
+                <span class="detail-label">Име:</span>
+                <span class="detail-value">@Model.FirstName</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Фамилия:</span>
+                <span class="detail-value">@Model.LastName</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Имейл:</span>
+                <span class="detail-value">@Model.Email</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Телефон:</span>
+                <span class="detail-value">@(Model.PhoneNumber ?? "-")</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Роля:</span>
+                <span class="detail-value">@Model.Role</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="details-footer">
+        <a asp-action="Index" class="btn btn-secondary">← Назад към списъка</a>
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Редактирай</a>
+    </div>
+</div>

@@ -1,0 +1,70 @@
+@model IEnumerable<UserViewModel>
+
+@{
+    ViewData["Title"] = "Потребители";
+}
+
+<div class="page-header">
+    <h1>Управление на потребители</h1>
+    <p class="page-subtitle">Преглед и управление на всички потребители в системата</p>
+    <a asp-action="Create" class="btn btn-primary">
+        <span class="btn-icon">+</span>
+        Нов потребител
+    </a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="empty-state">
+        <div class="empty-icon">👥</div>
+        <h3>Няма потребители</h3>
+        <p>В момента няма регистрирани потребители в системата.</p>
+    </div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Име</th>
+                    <th>Фамилия</th>
+                    <th>Имейл</th>
+                    <th>Телефон</th>
+                    <th>Роля</th>
+                    <th>Действия</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.FirstName</td>
+                        <td>@item.LastName</td>
+                        <td>@item.Email</td>
+                        <td>@(item.PhoneNumber ?? "-")</td>
+                        <td>
+                            <span class="role-badge role-@item.Role.ToLower()">
+                                @item.Role
+                            </span>
+                        </td>
+                        <td class="actions">
+                            <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info" title="Детайли">
+                                👁️
+                            </a>
+                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-primary" title="Редактирай">
+                                ✏️
+                            </a>
+                            <form asp-action="Delete" asp-route-id="@item.Id" method="post" class="inline-form"
+                                  onsubmit="return confirm('Сигурни ли сте, че искате да изтриете този потребител?');">
+                                <button type="submit" class="btn btn-sm btn-danger" title="Изтрий">
+                                    🗑️
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

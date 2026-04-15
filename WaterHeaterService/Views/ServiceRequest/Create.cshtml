@@ -1,0 +1,60 @@
+@model CreateServiceRequestInputModel
+
+@{
+    ViewData["Title"] = "Нова заявка";
+}
+
+<div class="page-header">
+    <h1>Нова заявка</h1>
+    <p class="page-subtitle">Създайте нова заявка за сервизно обслужване</p>
+</div>
+
+<div class="form-container">
+    <form asp-action="Create" method="post" enctype="multipart/form-data" class="service-form">
+        <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+
+        <div class="form-group">
+            <label asp-for="Name" class="form-label"></label>
+            <input asp-for="Name" class="form-control" placeholder="Например: Проблем с нагряването" />
+            <span asp-validation-for="Name" class="validation-message"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Description" class="form-label"></label>
+            <textarea asp-for="Description" class="form-control" rows="5" 
+                      placeholder="Опишете подробно проблема..."></textarea>
+            <span asp-validation-for="Description" class="validation-message"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="DeviceModel" class="form-label"></label>
+            <input asp-for="DeviceModel" class="form-control" placeholder="Например: Ariston Pro 80L" />
+            <span asp-validation-for="DeviceModel" class="validation-message"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Address" class="form-label"></label>
+            <input asp-for="Address" class="form-control" placeholder="Адрес за посещение" />
+            <span asp-validation-for="Address" class="validation-message"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="ImageFile" class="form-label"></label>
+            <input asp-for="ImageFile" type="file" class="form-control-file" accept="image/*" />
+            <small class="form-text">Можете да прикачите снимка на проблема (по избор)</small>
+            <span asp-validation-for="ImageFile" class="validation-message"></span>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">
+                <span class="btn-icon">✓</span>
+                Създай заявка
+            </button>
+            <a asp-action="MyRequests" class="btn btn-secondary">Отказ</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

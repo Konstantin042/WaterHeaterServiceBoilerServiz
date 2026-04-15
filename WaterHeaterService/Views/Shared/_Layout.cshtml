@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Ох баня, ох кеф</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <a class="navbar-brand" asp-controller="Home" asp-action="Index">
+                    <span class="brand-icon">🚿</span>
+                    <span class="brand-text">Ох баня, ох кеф</span>
+                </a>
+                
+                <button class="navbar-toggle" type="button" onclick="toggleNavbar()">
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+
+                <div class="navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav">
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            @if (User.IsInRole("Administrator"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-controller="ServiceRequest" asp-action="Index">Всички заявки</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-controller="User" asp-action="Index">Потребители</a>
+                                </li>
+                            }
+                            else if (User.IsInRole("Tech"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-controller="ServiceRequest" asp-action="MyAssignments">Моите задачи</a>
+                                </li>
+                            }
+                            else if (User.IsInRole("Customer"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-controller="ServiceRequest" asp-action="MyRequests">Моите заявки</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-controller="ServiceRequest" asp-action="Create">Нова заявка</a>
+                                </li>
+                            }
+                        }
+                    </ul>
+
+                    <ul class="navbar-nav navbar-right">
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <li class="nav-item user-info">
+                                <span class="nav-text">Здравей, @User.Identity.Name!</span>
+                            </li>
+                            <li class="nav-item">
+                                <form asp-controller="Account" asp-action="Logout" method="post" class="form-inline">
+                                    <button type="submit" class="btn btn-link nav-link">Изход</button>
+                                </form>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Account" asp-action="Register">Регистрация</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Account" asp-action="Login">Вход</a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main role="main" class="main-content">
+        <div class="container">
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="alert alert-success alert-dismissible">
+                    <span class="alert-icon">✓</span>
+                    <span>@TempData["SuccessMessage"]</span>
+                    <button type="button" class="close" onclick="this.parentElement.style.display='none'">&times;</button>
+                </div>
+            }
+
+            @if (TempData["ErrorMessage"] != null)
+            {
+                <div class="alert alert-danger alert-dismissible">
+                    <span class="alert-icon">✗</span>
+                    <span>@TempData["ErrorMessage"]</span>
+                    <button type="button" class="close" onclick="this.parentElement.style.display='none'">&times;</button>
+                </div>
+            }
+
+            @RenderBody()
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; @DateTime.Now.Year - Ох баня, ох кеф - Система за управление на сервизно обслужване на бойлери</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleNavbar() {
+            const navbar = document.getElementById('navbarNav');
+            navbar.classList.toggle('show');
+        }
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,103 @@
+@model IEnumerable<ServiceRequestViewModel>
+
+@{
+    ViewData["Title"] = "Моите задачи";
+}
+
+<div class="page-header">
+    <h1>Моите задачи</h1>
+    <p class="page-subtitle">Заявки, назначени за изпълнение от вас</p>
+</div>
+
+<div class="filter-section">
+    <form asp-action="MyAssignments" method="get" class="filter-form">
+        <div class="filter-group">
+            <label for="deviceModel">Филтрирай по модел:</label>
+            <select name="deviceModel" id="deviceModel" class="form-control" asp-items="ViewBag.DeviceModels">
+                <option value="">-- Всички модели --</option>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-secondary">
+            <span class="btn-icon">🔍</span>
+            Филтрирай
+        </button>
+        <a asp-action="MyAssignments" class="btn btn-link">Изчисти филтъра</a>
+    </form>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="empty-state">
+        <div class="empty-icon">🔧</div>
+        <h3>Нямате назначени задачи</h3>
+        <p>В момента нямате заявки за изпълнение.</p>
+    </div>
+}
+else
+{
+    <div class="requests-grid">
+        @foreach (var item in Model)
+        {
+            <div class="request-card">
+                <div class="request-card-header">
+                    <h4>@item.Name</h4>
+                    <span class="status-badge status-@item.Status.ToString().ToLower()">
+                        @item.StatusDisplayName
+                    </span>
+                </div>
+                <div class="request-card-body">
+                    <p class="request-description">@item.Description</p>
+                    <div class="request-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Клиент:</span>
+                            <span class="detail-value">@item.CustomerName</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Модел:</span>
+                            <span class="detail-value">@item.DeviceModel</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Адрес:</span>
+                            <span class="detail-value">@item.Address</span>
+                        </div>
+                        @if (item.VisitDate.HasValue)
+                        {
+                            <div class="detail-item">
+                                <span class="detail-label">Дата на посещение:</span>
+                                <span class="detail-value">@item.VisitDate.Value.ToString("dd.MM.yyyy HH:mm")</span>
+                            </div>
+                        }
+                        <div class="detail-item">
+                            <span class="detail-label">Създадена на:</span>
+                            <span class="detail-value">@item.CreatedAt.ToString("dd.MM.yyyy")</span>
+                        </div>
+                    </div>
+                    @if (!string.IsNullOrEmpty(item.ImagePath))
+                    {
+                        <div class="request-image">
+                            <img src="@item.ImagePath" alt="Изображение на заявката" />
+                        </div>
+                    }
+                </div>
+                <div class="request-card-footer">
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info">Детайли</a>
+
+                    @if (item.Status == ServiceRequestStatus.AwaitingVisit)
+                    {
+                        <form asp-action="UpdateStatus" asp-route-id="@item.Id" method="post" class="inline-form">
+                            <input type="hidden" name="newStatus" value="@ServiceRequestStatus.InProgress" />
+                            <button type="submit" class="btn btn-sm btn-warning">Започни работа</button>
+                        </form>
+                    }
+                    else if (item.Status == ServiceRequestStatus.InProgress)
+                    {
+                        <form asp-action="UpdateStatus" asp-route-id="@item.Id" method="post" class="inline-form">
+                            <input type="hidden" name="newStatus" value="@ServiceRequestStatus.Completed" />
+                            <button type="submit" class="btn btn-sm btn-success">Приключи</button>
+                        </form>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+}

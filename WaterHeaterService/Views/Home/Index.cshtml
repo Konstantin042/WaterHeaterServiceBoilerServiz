@@ -1,0 +1,84 @@
+@{
+    ViewData["Title"] = "Начало";
+}
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>Ох баня, ох кеф</h1>
+        <p class="hero-subtitle">Система за управление на сервизно обслужване на бойлери</p>
+        
+        <div class="hero-actions">
+            <a asp-controller="Account" asp-action="Login" class="btn btn-primary btn-lg">
+                <span class="btn-icon">🔑</span>
+                Вход в системата
+            </a>
+            <a asp-controller="Account" asp-action="Register" class="btn btn-secondary btn-lg">
+                <span class="btn-icon">📝</span>
+                Регистрация
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="features">
+    <div class="features-grid">
+        <div class="feature-card">
+            <div class="feature-icon">👤</div>
+            <h3>За клиенти</h3>
+            <ul>
+                <li>Създавайте заявки за сервизно обслужване</li>
+                <li>Следете статуса на вашите заявки</li>
+                <li>Прикачвайте снимки на проблема</li>
+                <li>Управлявайте вашите заявки лесно</li>
+            </ul>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🔧</div>
+            <h3>За техници</h3>
+            <ul>
+                <li>Виждайте назначените ви задачи</li>
+                <li>Филтрирайте по модел на уреда</li>
+                <li>Актуализирайте статуса на заявките</li>
+                <li>Организирайте работата си ефективно</li>
+            </ul>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">⚙️</div>
+            <h3>За администратори</h3>
+            <ul>
+                <li>Управлявайте всички заявки</li>
+                <li>Назначавайте техници на заявки</li>
+                <li>Управлявайте потребители и роли</li>
+                <li>Филтрирайте и следете активността</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="how-it-works">
+    <h2>Как работи системата?</h2>
+    <div class="steps">
+        <div class="step">
+            <div class="step-number">1</div>
+            <h4>Регистрация</h4>
+            <p>Създайте акаунт като клиент</p>
+        </div>
+        <div class="step">
+            <div class="step-number">2</div>
+            <h4>Създаване на заявка</h4>
+            <p>Опишете проблема и прикачете снимка</p>
+        </div>
+        <div class="step">
+            <div class="step-number">3</div>
+            <h4>Обработка</h4>
+            <p>Администратор назначава техник</p>
+        </div>
+        <div class="step">
+            <div class="step-number">4</div>
+            <h4>Изпълнение</h4>
+            <p>Техникът отстранява проблема</p>
+        </div>
+    </div>
+</section>
